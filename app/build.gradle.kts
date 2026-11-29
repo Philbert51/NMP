@@ -3,6 +3,7 @@ plugins {
 }
 
 android {
+    buildFeatures { viewBinding = true }
     namespace = "pluh.pluh.pluh.nmp"
     compileSdk {
         version = release(37)
