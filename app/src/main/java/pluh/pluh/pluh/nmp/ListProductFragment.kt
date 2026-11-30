@@ -36,8 +36,7 @@ class ListProductFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding = FragmentListProductBinding.inflate(this.layoutInflater)
-        // Inflate the layout for this fragment
+        binding = FragmentListProductBinding.inflate(inflater, container, false)
         return binding.root
     }
 
