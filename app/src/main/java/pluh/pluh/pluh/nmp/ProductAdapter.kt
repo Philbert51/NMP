@@ -3,6 +3,7 @@ package pluh.pluh.pluh.nmp
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.squareup.picasso.Picasso
 import pluh.pluh.pluh.nmp.databinding.ItemProductBinding
 
 class ProductAdapter (val products: ArrayList<Product>)
@@ -17,6 +18,20 @@ class ProductAdapter (val products: ArrayList<Product>)
     }
 
     override fun onBindViewHolder(holder: ProductViewHolder, position: Int) {
+        val product = products[position]
+
+        holder.binding.txtName.text = product.name
+        holder.binding.txtDescription.text = product.description
+        holder.binding.txtStock.text = "Stok: ${product.stock ?: 0}"
+
+        if (!product.imageUrl.isNullOrEmpty()) {
+            Picasso.get()
+                .load(product.imageUrl)
+                .into(holder.binding.imgProduct)
+        }
+
+
+
 
     }
 
