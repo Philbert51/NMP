@@ -17,7 +17,12 @@ class ProductAdapter (val products: ArrayList<Product>)
     }
 
     override fun onBindViewHolder(holder: ProductViewHolder, position: Int) {
-
+        //tell the card what data goes into what property
+        with(holder.binding) {
+            txtName.text = products[position].name
+            txtDescription.text = products[position].description
+            txtStock.text = "Stock: ${products[position].stock}"
+        }
     }
 
     override fun getItemCount(): Int = products.size
