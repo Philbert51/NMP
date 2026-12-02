@@ -25,9 +25,6 @@ class ListProductFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        arguments?.let {
-        }
     }
 
     override fun onResume() {
@@ -56,7 +53,7 @@ class ListProductFragment : Fragment() {
     // update the recyclerview's list
     fun updateList() {
         val lm = LinearLayoutManager(activity)
-        with(binding.fragmentListProduct) {
+        with(binding.root) {
             layoutManager = lm
             setHasFixedSize(true)
             adapter = ProductAdapter(products)

@@ -4,7 +4,10 @@
     style="@style/Widget.Material3.CardView.Outlined"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="24dp"
+    android:layout_marginLeft="24dp"
+    android:layout_marginTop="24dp"
+    android:layout_marginRight="24dp"
+    app:cardBackgroundColor="?attr/colorSurfaceContainerHighest"
     app:cardCornerRadius="12dp"
     app:cardElevation="4dp">
 
@@ -19,8 +22,8 @@
             android:id="@+id/imgProduct"
             android:layout_width="match_parent"
             android:layout_height="150dp"
-            android:scaleType="centerCrop"
-            android:contentDescription="Gambar Makanan" />
+            android:contentDescription="Gambar Makanan"
+            android:scaleType="centerCrop" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -33,6 +36,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Nama Makanan"
+                android:textColor="?attr/colorPrimary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -41,9 +45,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:maxLines="2"
                 android:ellipsize="end"
+                android:maxLines="2"
                 android:text="Deskripsi singkat makanan..."
+                android:textColor="?attr/colorSecondary"
                 android:textSize="13sp" />
 
             <TextView
@@ -52,7 +57,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="Stok: 10"
-                android:textColor="#4CAF50"
+                android:textColor="?attr/colorSecondary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 

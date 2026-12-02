@@ -28,7 +28,7 @@ class ProductAdapter(
         //tell the card what data goes into what field
         holder.binding.txtName.text = products[position].name
         holder.binding.txtDescription.text = products[position].description
-        holder.binding.txtStock.text = products[position].stock.toString()
+        holder.binding.txtStock.text = "Stock : ${products[position].stock.toString()}"
 
         holder.binding.root.setOnClickListener {
                 view ->
