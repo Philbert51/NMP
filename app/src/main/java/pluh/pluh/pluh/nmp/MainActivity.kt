@@ -9,6 +9,12 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
 
+    companion object {
+        // server address for all PHP web services, change the IP here only
+        const val IP_ADDRESS = "192.168.18.10"
+        const val PATH = "xampp/htdocs/nmp"
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)

@@ -18,7 +18,7 @@ import pluh.pluh.pluh.nmp.databinding.FragmentAddProductBinding
 
 
 class AddProductFragment : Fragment() {
-    // TODO: Rename and change types of parameters
+
     private var _binding: FragmentAddProductBinding? = null
     private val binding get() = _binding!!
 
@@ -46,7 +46,7 @@ class AddProductFragment : Fragment() {
         }
 
         val q = Volley.newRequestQueue(requireContext())
-        val url = "http://10.0.2.2/MyProduct/add_product.php"
+        val url = "http://${MainActivity.IP_ADDRESS}/${MainActivity.PATH}/add_product.php"
 
         val req = object : StringRequest(Request.Method.POST, url,
             Response.Listener {

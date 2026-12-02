@@ -10,7 +10,6 @@ import com.android.volley.Request
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.squareup.picasso.Picasso
-import org.json.JSONArray
 import org.json.JSONObject
 import android.content.Intent
 import com.android.volley.Response
@@ -20,6 +19,7 @@ class DetailActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDetailBinding
 
     private var productId = -1
+
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,13 +47,13 @@ class DetailActivity : AppCompatActivity() {
 
     private fun loadDetail(productId: Int) {
         val q = Volley.newRequestQueue(this)
-        val url = "http://10.0.2.2/MyProduct/get_products.php"
+        val url = "http://${MainActivity.IP_ADDRESS}/${MainActivity.PATH}/get_products.php"
 
         val req = StringRequest(
             Request.Method.GET, url,
             { response ->
                 Log.d("detailresult", response)
-                val arr = JSONArray(response)
+                val arr = JSONObject(response)
                 for (i in 0 until arr.length()) {
                     val o = arr.getJSONObject(i)
                     if (o.getInt("id") == productId) {
@@ -88,7 +88,7 @@ class DetailActivity : AppCompatActivity() {
             val img = o.getString("imageUrl")
             if (img.isNotEmpty()) {
                 val fullUrl = if (img.startsWith("http")) img
-                else "http://10.0.2.2/MyProduct/images/$img"
+                else "http://${MainActivity.IP_ADDRESS}/${MainActivity.PATH}/images/$img"
                 Log.d("detailresult", "load gambar: $fullUrl")
                 Picasso.get()
                     .load(fullUrl)
@@ -100,7 +100,7 @@ class DetailActivity : AppCompatActivity() {
 
     private fun updateStock(delta: Int) {
         val q = Volley.newRequestQueue(this)
-        val url = "http://10.0.2.2/MyProduct/update_stock.php"
+        val url = "http://${MainActivity.IP_ADDRESS}/${MainActivity.PATH}/update_stock.php"
 
         val req = object : StringRequest(Request.Method.POST, url,
             Response.Listener {

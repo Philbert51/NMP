@@ -19,7 +19,6 @@ import pluh.pluh.pluh.nmp.databinding.FragmentListProductBinding
 class ListProductFragment : Fragment() {
     private lateinit var binding : FragmentListProductBinding
 
-    val IP_ADDRESS = "192.168.18.10"
 
     var products = ArrayList<Product>()
 
@@ -30,7 +29,7 @@ class ListProductFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         val q = Volley.newRequestQueue(activity);
-        val url = "http://$IP_ADDRESS/xampp/htdocs/nmp/get_products.php" // modify as you need
+        val url = "http://${MainActivity.IP_ADDRESS}/${MainActivity.PATH}/get_products.php"
         val stringRequest = StringRequest(
             Request.Method.POST, url,
             {
