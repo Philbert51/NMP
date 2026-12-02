@@ -8,7 +8,6 @@ import pluh.pluh.pluh.nmp.databinding.ItemProductBinding
 
 class ProductAdapter(
     val products: ArrayList<Product>,
-    private val onItemClick: (Product) -> Unit = {}
 ) : RecyclerView.Adapter<ProductAdapter.ProductViewHolder>() {
 
     class ProductViewHolder(val binding: ItemProductBinding)
@@ -26,17 +25,8 @@ class ProductAdapter(
             txtDescription.text = product.description
             txtStock.text = "Stok: ${product.stock}"
 
-            if (product.imageUrl.isNotEmpty()) {
-                Picasso.get()
-                    .load(product.imageUrl)
-                    .placeholder(android.R.drawable.ic_menu_gallery)
-                    .error(android.R.drawable.ic_menu_report_image)
-                    .into(imgProduct)
-            }
 
-            root.setOnClickListener {
-                onItemClick(product)
-            }
+
         }
     }
 
