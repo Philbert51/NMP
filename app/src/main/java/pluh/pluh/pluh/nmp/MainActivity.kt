@@ -12,7 +12,5 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
-        startActivity(Intent(this, DetailActivity::class.java).putExtra("product_id", 1))
     }
 }
