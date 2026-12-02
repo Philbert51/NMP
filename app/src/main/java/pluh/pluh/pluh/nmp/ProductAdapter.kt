@@ -1,5 +1,6 @@
 package pluh.pluh.pluh.nmp
 
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
@@ -19,6 +20,15 @@ class ProductAdapter (val products: ArrayList<Product>)
 
     override fun onBindViewHolder(holder: ProductViewHolder, position: Int) {
         val product = products[position]
+        holder.itemView.setOnClickListener {
+            val intent = android.content.Intent(
+                holder.itemView.context,
+                DetailActivity::class.java
+            )
+
+            intent.putExtra("product_id", product.id)
+            holder.itemView.context.startActivity(intent)
+        }
 
         holder.binding.txtName.text = product.name
         holder.binding.txtDescription.text = product.description

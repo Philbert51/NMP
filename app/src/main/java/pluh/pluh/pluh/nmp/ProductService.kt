@@ -28,7 +28,11 @@ class ProductService(context: Context){
                             id = item.getInt("id"),
                             name = item.getString("name"),
                             description = item.getString("description"),
-                            imageUrl = item.optString("imageUrl"),
+                            imageUrl = if (item.isNull("imageUrl") || item.optString("imageUrl").isEmpty()) {
+                                null
+                            } else {
+                                "http://10.0.2.2/MyProduct/images/${item.getString("imageUrl")}"
+                            },
                             stock = item.getInt("stock")
                         )
 
