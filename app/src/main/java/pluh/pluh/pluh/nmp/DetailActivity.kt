@@ -13,10 +13,13 @@ import com.squareup.picasso.Picasso
 import org.json.JSONArray
 import org.json.JSONObject
 import android.content.Intent
+import com.android.volley.Response
 import pluh.pluh.pluh.nmp.databinding.ActivityDetailBinding
 
 class DetailActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDetailBinding
+
+    private var productId = -1
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,6 +28,8 @@ class DetailActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         binding.btnBack.setOnClickListener { finish() }
+        binding.btnPlusStock.setOnClickListener { updateStock(1) }
+        binding.btnMinusStock.setOnClickListener { updateStock(-1) }
 
         binding.btnShare.setOnClickListener {
             val i = Intent(Intent.ACTION_SEND)
@@ -36,7 +41,7 @@ class DetailActivity : AppCompatActivity() {
             startActivity(Intent.createChooser(i, "Bagikan produk"))
         }
 
-        val productId = intent.getIntExtra("product_id", -1)
+        productId = intent.getIntExtra("product_id", -1)
         loadDetail(productId)
     }
 
@@ -91,5 +96,27 @@ class DetailActivity : AppCompatActivity() {
                     .into(binding.imgProduct)
             }
         }
+    }
+
+    private fun updateStock(delta: Int) {
+        val q = Volley.newRequestQueue(this)
+        val url = "http://10.0.2.2/MyProduct/update_stock.php"
+
+        val req = object : StringRequest(Request.Method.POST, url,
+            Response.Listener {
+                Log.d("detailresult", it)
+                loadDetail(productId)
+            },
+            Response.ErrorListener {
+                Log.e("detailresult", it.message.toString())
+                Toast.makeText(this, "Gagal mengubah stok", Toast.LENGTH_SHORT).show()
+            }
+        ) {
+            override fun getParams() = hashMapOf(
+                "id" to productId.toString(),
+                "delta" to delta.toString()
+            )
+        }
+        q.add(req)
     }
 }
