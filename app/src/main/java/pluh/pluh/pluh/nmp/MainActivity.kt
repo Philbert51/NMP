@@ -13,6 +13,9 @@ class MainActivity : AppCompatActivity() {
         // server address for all PHP web services, change the IP here only
         const val IP_ADDRESS = "192.168.18.10"
         const val PATH = "xampp/htdocs/nmp"
+
+        // other files use MainActivity.property
+        // in this file only the variable name
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,6 +43,8 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
+
+
 
     private fun replaceFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction()

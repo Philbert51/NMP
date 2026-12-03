@@ -36,11 +36,11 @@ class AddProductFragment : Fragment() {
 
     }
     private fun addProduct() {
-        val name = binding.edtName.text.toString().trim()
-        val description = binding.edtDescription.text.toString().trim()
-        val stock = binding.edtStock.text.toString().trim()
+        val name = binding.edtName.text?.toString()?.trim()
+        val description = binding.edtDescription.text?.toString()?.trim()
+        val stock = binding.edtStock.text?.toString()?.trim()
 
-        if (name.isEmpty() || description.isEmpty() || stock.isEmpty()) {
+        if (name.isNullOrEmpty() || description.isNullOrEmpty() || stock.isNullOrEmpty()) {
             Toast.makeText(requireContext(), "Semua kolom wajib diisi", Toast.LENGTH_SHORT).show()
             return
         }

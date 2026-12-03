@@ -24,7 +24,7 @@
             android:layout_marginTop="24dp"
             android:text="Nama"
             android:textSize="14sp"
-            android:textColor="?attr/colorOnSurfaceVariant"/>
+            android:textColor="?attr/colorSecondary"/>
         <EditText
             android:id="@+id/edtName"
             android:layout_width="match_parent"
@@ -40,7 +40,7 @@
             android:layout_marginTop="16dp"
             android:text="Deskripsi"
             android:textSize="14sp"
-            android:textColor="?attr/colorOnSurfaceVariant"/>
+            android:textColor="?attr/colorSecondary"/>
         <EditText
             android:id="@+id/edtDescription"
             android:layout_width="match_parent"
@@ -58,7 +58,7 @@
             android:layout_marginTop="16dp"
             android:text="Stok"
             android:textSize="14sp"
-            android:textColor="?attr/colorOnSurfaceVariant"/>
+            android:textColor="?attr/colorSecondary"/>
         <EditText
             android:id="@+id/edtStock"
             android:layout_width="match_parent"

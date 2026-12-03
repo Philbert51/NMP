@@ -46,19 +46,22 @@ class DetailActivity : AppCompatActivity() {
     }
 
     private fun loadDetail(productId: Int) {
-        val q = Volley.newRequestQueue(this)
+        val volleyQueue = Volley.newRequestQueue(this)
         val url = "http://${MainActivity.IP_ADDRESS}/${MainActivity.PATH}/get_products.php"
 
-        val req = StringRequest(
+        val stringRequest = StringRequest(
             Request.Method.GET, url,
             { response ->
                 Log.d("detailresult", response)
-                val arr = JSONObject(response)
-                for (i in 0 until arr.length()) {
-                    val o = arr.getJSONObject(i)
-                    if (o.getInt("id") == productId) {
-                        showProduct(o)
-                        break
+                val obj = JSONObject(response)
+                if (obj.getString("result").uppercase() == "SUCCESS") {
+                    val data = obj.getJSONArray("data")
+                    for (i in 0 until data.length()) {
+                        val datum = data.getJSONObject(i)
+                        if (datum.getInt("id") == productId) {
+                            showProduct(datum)
+                            break
+                        }
                     }
                 }
             },
@@ -66,13 +69,13 @@ class DetailActivity : AppCompatActivity() {
                 Log.e("detailresult", it.message.toString())
                 Toast.makeText(this, "Gagal memuat data", Toast.LENGTH_SHORT).show()
             })
-        q.add(req)
+        volleyQueue.add(stringRequest)
     }
     private fun showProduct(o: JSONObject) {
         val stock = o.getInt("stock")
         binding.txtName.text = o.getString("name")
         binding.txtDescription.text = o.getString("description")
-        binding.txtStock.text = "$stock bungkus"
+        binding.txtStock.text = stock.toString()
 
         if (stock > 0) {
             binding.txtBadge.text = "Tersedia"
@@ -99,10 +102,10 @@ class DetailActivity : AppCompatActivity() {
     }
 
     private fun updateStock(delta: Int) {
-        val q = Volley.newRequestQueue(this)
-        val url = "http://${MainActivity.IP_ADDRESS}/${MainActivity.PATH}/update_stock.php"
+        val queue = Volley.newRequestQueue(this)
+        val updateStockUrl = "http://${MainActivity.IP_ADDRESS}/${MainActivity.PATH}/update_stock.php"
 
-        val req = object : StringRequest(Request.Method.POST, url,
+        val postRequest = object : StringRequest(Request.Method.POST, updateStockUrl,
             Response.Listener {
                 Log.d("detailresult", it)
                 loadDetail(productId)
@@ -117,6 +120,6 @@ class DetailActivity : AppCompatActivity() {
                 "delta" to delta.toString()
             )
         }
-        q.add(req)
+        queue.add(postRequest)
     }
 }
