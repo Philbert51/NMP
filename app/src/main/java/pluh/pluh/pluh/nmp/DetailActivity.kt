@@ -88,10 +88,9 @@ class DetailActivity : AppCompatActivity() {
         }
 
         if (!o.isNull("imageUrl")) {
-            val img = o.getString("imageUrl")
-            if (img.isNotEmpty()) {
-                val fullUrl = if (img.startsWith("http")) img
-                else "http://${MainActivity.IP_ADDRESS}/${MainActivity.PATH}/images/$img"
+            val img = o.getString("imageUrl") // file name of the photo in the images folder
+            if (!img.isNullOrEmpty()) {
+                val fullUrl = "http://${MainActivity.IP_ADDRESS}/${MainActivity.PATH}/images/$img"
                 Log.d("detailresult", "load gambar: $fullUrl")
                 Picasso.get()
                     .load(fullUrl)

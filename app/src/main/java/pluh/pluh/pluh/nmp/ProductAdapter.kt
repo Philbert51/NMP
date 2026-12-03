@@ -38,7 +38,10 @@ class ProductAdapter(
         }
             if (!products[position].imageUrl.isNullOrEmpty()) {
                 // load image if imageUrl is not null or empty
-                Picasso.get().load(products[position].imageUrl).into(holder.binding.imgProduct)
+                Picasso.get()
+                    .load("http://${MainActivity.IP_ADDRESS}/${MainActivity.PATH}/images/${products[position].imageUrl.toString()}")
+                    .error(R.drawable.bg_image_placeholder) // fallback image
+                    .into(holder.binding.imgProduct)
             }
             else {
                 holder.binding.imgProduct.setImageResource(R.drawable.bg_image_placeholder)

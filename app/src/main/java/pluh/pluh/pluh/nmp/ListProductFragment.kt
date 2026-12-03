@@ -18,8 +18,6 @@ import pluh.pluh.pluh.nmp.databinding.FragmentListProductBinding
 
 class ListProductFragment : Fragment() {
     private lateinit var binding : FragmentListProductBinding
-
-
     var products = ArrayList<Product>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -49,12 +47,18 @@ class ListProductFragment : Fragment() {
         q.add(stringRequest)
     }
 
-    // update the recyclerview's list
+    // shows/updates the product list on screen
     fun updateList() {
-        val lm = LinearLayoutManager(activity)
+        val lm = LinearLayoutManager(activity) // puts the cards in one vertical list
+
+        // bidnind.root = recyclerview
         with(binding.root) {
             layoutManager = lm
+
+            // list size does not change when items change
             setHasFixedSize(true)
+
+            // fills the list with product cards
             adapter = ProductAdapter(products)
         }
     }
