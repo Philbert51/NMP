@@ -18,7 +18,7 @@ import pluh.pluh.pluh.nmp.databinding.ActivityDetailBinding
 class DetailActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDetailBinding
 
-    private var productId = -1
+    private var productId = ""
 
 
 
@@ -41,37 +41,59 @@ class DetailActivity : AppCompatActivity() {
             startActivity(Intent.createChooser(i, "Bagikan produk"))
         }
 
-        productId = intent.getIntExtra("product_id", -1)
+        productId = intent.getStringExtra("product_id") ?: ""
+        Log.d("detailresult", "ID PRODUK DITERIMA: $productId")
         loadDetail(productId)
     }
 
-    private fun loadDetail(productId: Int) {
+    private fun loadDetail(productId: String) {
         val volleyQueue = Volley.newRequestQueue(this)
         val url = "http://${MainActivity.IP_ADDRESS}/${MainActivity.PATH}/get_products.php"
 
         val stringRequest = StringRequest(
-            Request.Method.GET, url,
+            Request.Method.POST, url,
             { response ->
                 Log.d("detailresult", response)
-                val obj = JSONObject(response)
-                if (obj.getString("result").uppercase() == "SUCCESS") {
-                    val data = obj.getJSONArray("data")
+
+                try {
+                    val data = org.json.JSONArray(response)
+                    var found = false
+
                     for (i in 0 until data.length()) {
                         val datum = data.getJSONObject(i)
-                        if (datum.getInt("id") == productId) {
+
+                        Log.d(
+                            "detailresult",
+                            "ID DATABASE: ${datum.getString("id")}, ID KLIK: $productId"
+                        )
+
+                        if (datum.getString("id") == productId) {
                             showProduct(datum)
+                            found = true
                             break
                         }
                     }
+
+                    if (!found) {
+                        Toast.makeText(this, "Produk tidak ditemukan", Toast.LENGTH_SHORT).show()
+                    }
+
+                } catch (e: Exception) {
+                    Log.e("detailresult", "Error membaca data: ${e.message}")
+                    Toast.makeText(this, "Format data produk salah", Toast.LENGTH_SHORT).show()
                 }
             },
-            {
-                Log.e("detailresult", it.message.toString())
+            { error ->
+                Log.e("detailresult", error.toString())
                 Toast.makeText(this, "Gagal memuat data", Toast.LENGTH_SHORT).show()
-            })
+            }
+        )
+
         volleyQueue.add(stringRequest)
     }
     private fun showProduct(o: JSONObject) {
+        Log.d("detailresult", "DATA PRODUK DITEMUKAN: $o")
+
         val stock = o.getInt("stock")
         binding.txtName.text = o.getString("name")
         binding.txtDescription.text = o.getString("description")
@@ -87,14 +109,20 @@ class DetailActivity : AppCompatActivity() {
             binding.txtBadge.setTextColor(ContextCompat.getColor(this, R.color.badge_empty_text))
         }
 
+        binding.imgProduct.setImageResource(R.drawable.bg_image_placeholder)
+
         if (!o.isNull("imageUrl")) {
             val img = o.getString("imageUrl")
+
             if (img.isNotEmpty()) {
                 val fullUrl = if (img.startsWith("http")) img
                 else "http://${MainActivity.IP_ADDRESS}/${MainActivity.PATH}/images/$img"
+
                 Log.d("detailresult", "load gambar: $fullUrl")
+
                 Picasso.get()
                     .load(fullUrl)
+                    .placeholder(R.drawable.bg_image_placeholder)
                     .error(R.drawable.bg_image_placeholder)
                     .into(binding.imgProduct)
             }
@@ -116,7 +144,7 @@ class DetailActivity : AppCompatActivity() {
             }
         ) {
             override fun getParams() = hashMapOf(
-                "id" to productId.toString(),
+                "id" to productId,
                 "delta" to delta.toString()
             )
         }

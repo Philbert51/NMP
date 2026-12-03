@@ -11,8 +11,8 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         // server address for all PHP web services, change the IP here only
-        const val IP_ADDRESS = "192.168.18.10"
-        const val PATH = "xampp/htdocs/nmp"
+        const val IP_ADDRESS = "10.0.2.2"
+        const val PATH = "MyProduct"
 
         // other files use MainActivity.property
         // in this file only the variable name
@@ -23,12 +23,10 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Tampilkan ListProductFragment saat aplikasi pertama kali dibuka
         if (savedInstanceState == null) {
             replaceFragment(ListProductFragment())
         }
 
-        // Navigasi saat item BottomNavigation diklik
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_list_product -> {

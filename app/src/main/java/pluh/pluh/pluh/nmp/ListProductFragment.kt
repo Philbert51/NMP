@@ -12,7 +12,6 @@ import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import org.json.JSONObject
 import pluh.pluh.pluh.nmp.databinding.FragmentListProductBinding
 
 
@@ -28,27 +27,29 @@ class ListProductFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        val q = Volley.newRequestQueue(activity);
+
+        val q = Volley.newRequestQueue(activity)
         val url = "http://${MainActivity.IP_ADDRESS}/${MainActivity.PATH}/get_products.php"
+
         val stringRequest = StringRequest(
             Request.Method.POST, url,
-            {
-                Log.d("apiresult", it) //success
-                val obj = JSONObject(it)
-                if (obj.getString("result") == "SUCCESS") {
-                    val data = obj.getJSONArray("data")
-                    val sType = object : TypeToken<ArrayList<Product>>() {}.type
-                    products = Gson().fromJson(data.toString(), sType)
-                    updateList()
-                    Log.d("apiresult", products.toString())
-                }
+            { response ->
+                Log.d("apiresult", response)
+
+                val sType = object : TypeToken<ArrayList<Product>>() {}.type
+                products = Gson().fromJson(response, sType)
+
+                updateList()
+
+                Log.d("apiresult", products.toString())
             },
-            {
-                Log.e("apiresult", it.toString()) // error
-            })
+            { error ->
+                Log.e("apiresult", error.toString())
+            }
+        )
+
         q.add(stringRequest)
     }
-
     // update the recyclerview's list
     fun updateList() {
         val lm = LinearLayoutManager(activity)
