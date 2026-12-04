@@ -24,6 +24,8 @@ $imageUrl = null; // file name of the photo, stays empty if no photo was sent
 // save the photo into the images folder
 if (!empty($_POST['image'])) {
     $imageUrl = time() . ".jpg";
+    // create the images folder if it does not exist yet
+    if (!is_dir("images")) mkdir("images");
     file_put_contents("images/" . $imageUrl, base64_decode($_POST['image']));
 }
 
