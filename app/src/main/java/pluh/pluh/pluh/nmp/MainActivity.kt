@@ -11,8 +11,8 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         // server address for all PHP web services, change the IP here only
-        const val IP_ADDRESS = "192.168.18.10"
-        const val PATH = "xampp/htdocs/nmp"
+        var IP_ADDRESS = "10.0.2.2"
+        const val PATH = "nmp"
 
         // other files use MainActivity.property
         // in this file only the variable name

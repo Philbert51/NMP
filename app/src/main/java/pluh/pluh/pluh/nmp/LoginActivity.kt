@@ -19,17 +19,26 @@ class LoginActivity : AppCompatActivity() {
         binding = ActivityLoginBinding.inflate(this.layoutInflater)
         setContentView(binding.root)
         // if username correct
+        binding.ipAddress.setText(MainActivity.IP_ADDRESS)
         binding.btnLogin.setOnClickListener {
             if (binding.txtUsername.text.toString() == username &&
                 binding.txtPassword.text.toString() == password) {
                 val intent = Intent(this, MainActivity::class.java)
                 startActivity(intent)
                 finish()
+
+                // empty field keeps the default ip
+                val ip = binding.ipAddress.text.toString().trim()
+                if (ip.isNotEmpty()) {
+                    MainActivity.IP_ADDRESS = ip
+                }
             }
             // if password or username is wrong
             else {
                 Toast.makeText(this, "Wrong username or password", Toast.LENGTH_SHORT).show()
             }
         }
+        // show the default ip so the user only edits it when needed
+
     }
 }
