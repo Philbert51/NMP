@@ -188,6 +188,7 @@ class AddProductFragment : Fragment() {
                 "available" to if (available) "1" else "0",
                 "image" to imageBase64
             )
+        }
         q.add(req)
     }
 

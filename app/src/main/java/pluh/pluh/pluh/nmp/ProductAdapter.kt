@@ -37,19 +37,14 @@ class ProductAdapter(
 
 
         holder.binding.root.setOnClickListener {
-            val currentPosition = holder.adapterPosition
-
-            if (currentPosition != RecyclerView.NO_POSITION) {
-                val selectedProduct = products[currentPosition]
-
-                val intent = Intent(
-                    holder.itemView.context,
+            val intent = Intent(
+                    it.context,
                     DetailActivity::class.java
                 )
 
-                intent.putExtra("product_id", selectedProduct.id.toString())
-                holder.itemView.context.startActivity(intent)
-            }
+            intent.putExtra("product_id", product.id)
+            holder.itemView.context.startActivity(intent)
+
         }
 
 
