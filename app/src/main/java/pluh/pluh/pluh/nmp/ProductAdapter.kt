@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.squareup.picasso.Picasso
+import android.util.Log
 import pluh.pluh.pluh.nmp.databinding.ItemProductBinding
 
 class ProductAdapter(
@@ -24,27 +25,49 @@ class ProductAdapter(
         return ProductViewHolder(binding)
     }
 
+
+
     override fun onBindViewHolder(holder: ProductViewHolder, position: Int) {
-        //tell the card what data goes into what field
-        holder.binding.txtName.text = products[position].name
-        holder.binding.txtDescription.text = products[position].description
-        holder.binding.txtStock.text = "Stock : ${products[position].stock.toString()}"
+        val product = products[position]
+
+
+        holder.binding.txtName.text = product.name
+        holder.binding.txtDescription.text = product.description
+        holder.binding.txtStock.text = "Stock : ${product.stock}"
+
 
         holder.binding.root.setOnClickListener {
-                view ->
-            val intent = Intent(view.context, DetailActivity::class.java)
-            intent.putExtra("product_id", products[position].id)
-            view.context.startActivity(intent)
+            val currentPosition = holder.adapterPosition
+
+            if (currentPosition != RecyclerView.NO_POSITION) {
+                val selectedProduct = products[currentPosition]
+
+                val intent = Intent(
+                    holder.itemView.context,
+                    DetailActivity::class.java
+                )
+
+                intent.putExtra("product_id", selectedProduct.id.toString())
+                holder.itemView.context.startActivity(intent)
+            }
         }
-            if (!products[position].imageUrl.isNullOrEmpty()) {
-                // load image if imageUrl is not null or empty
-                Picasso.get()
-                    .load("http://${MainActivity.IP_ADDRESS}/${MainActivity.PATH}/images/${products[position].imageUrl.toString()}")
-                    .error(R.drawable.bg_image_placeholder) // fallback image
-                    .into(holder.binding.imgProduct)
-            }
-            else {
-                holder.binding.imgProduct.setImageResource(R.drawable.bg_image_placeholder)
-            }
+
+
+        if (!product.imageUrl.isNullOrEmpty()) {
+            val imageUrl = "http://${MainActivity.IP_ADDRESS}/${MainActivity.PATH}/images/${product.imageUrl}"
+
+            Log.d("imageDebug", "NAMA FILE: ${product.imageUrl}")
+            Log.d("imageDebug", "URL GAMBAR: $imageUrl")
+
+            Picasso.get()
+                .load(imageUrl)
+                .placeholder(R.drawable.bg_image_placeholder)
+                .error(R.drawable.bg_image_placeholder)
+                .into(holder.binding.imgProduct)
+        } else {
+            Log.e("imageDebug", "IMAGE URL KOSONG")
+            holder.binding.imgProduct.setImageResource(R.drawable.bg_image_placeholder)
         }
     }
+
+}

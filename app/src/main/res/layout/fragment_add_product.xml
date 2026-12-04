@@ -40,6 +40,20 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:text="Kategori Produk"
+            android:textSize="14sp"
+            android:textColor="@color/text_secondary"/>
+
+        <Spinner
+            android:id="@+id/spinnerCategory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
             android:text="Deskripsi"
             android:textSize="14sp"
             android:textColor="?attr/colorSecondary"/>
@@ -79,6 +93,35 @@
             android:layout_marginTop="24dp"
             android:scaleType="centerCrop"
             tools:srcCompat="@drawable/bg_image_placeholder" />
+            android:padding="12dp"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Jenis Stok"
+            android:textSize="14sp"
+            android:textColor="?attr/colorSecondary"/>
+        <RadioGroup
+            android:id="@+id/radioGroupStockType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="4dp">
+
+            <RadioButton
+                android:id="@+id/radioReadyStock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ready Stock"
+                android:checked="true"/>
+
+            <RadioButton
+                android:id="@+id/radioPreOrder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pre-Order"/>
+
+        </RadioGroup>
 
         <Button
             android:id="@+id/btnAdd"
@@ -86,5 +129,12 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:text="Add" />
+
+        <CheckBox
+            android:id="@+id/checkAvailable"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Tersedia untuk dijual"/>
     </LinearLayout>
 </ScrollView>
