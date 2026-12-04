@@ -72,6 +72,9 @@ class AddProductFragment : Fragment() {
                 openCamera()
             }
         }
+
+        // put placeholder image on launch
+        binding.addProductImage.setImageResource(R.drawable.bg_image_placeholder)
     }
 
     private fun openCamera() {
@@ -184,7 +187,7 @@ class AddProductFragment : Fragment() {
                 "description" to description,
                 "stock" to stock,
                 "category" to category,
-                "stock_type" to stockType,
+                "stockType" to stockType,
                 "available" to if (available) "1" else "0",
                 "image" to imageBase64
             )

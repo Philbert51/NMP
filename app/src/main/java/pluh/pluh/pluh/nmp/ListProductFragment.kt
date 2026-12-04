@@ -26,10 +26,10 @@ class ListProductFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        val q = Volley.newRequestQueue(activity);
-        val url = "http://${MainActivity.IP_ADDRESS}/${MainActivity.PATH}/get_products.php"
+        val volleyQueue = Volley.newRequestQueue(activity);
+        val getProductsPath = "http://${MainActivity.IP_ADDRESS}/${MainActivity.PATH}/get_products.php"
         val stringRequest = StringRequest(
-            Request.Method.POST, url,
+            Request.Method.POST, getProductsPath,
             {
                 Log.d("apiresult", it) //success
                 val obj = JSONObject(it)
@@ -44,7 +44,7 @@ class ListProductFragment : Fragment() {
             {
                 Log.e("apiresult", it.toString()) // error
             })
-        q.add(stringRequest)
+        volleyQueue.add(stringRequest)
     }
 
     // shows/updates the product list on screen

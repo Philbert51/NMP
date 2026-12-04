@@ -36,7 +36,7 @@ class DetailActivity : AppCompatActivity() {
             i.type = "text/plain"
             i.putExtra(
                 Intent.EXTRA_TEXT,
-                "${binding.txtName.text}\n${binding.txtDescription.text}\nStok: ${binding.txtStock.text}"
+                "${binding.txtName.text}\nKategori: ${binding.txtCategory.text}\n${binding.txtDescription.text}\nTipe stok: ${binding.txtStockInfo.text}\nStok: ${binding.txtStock.text}"
             )
             startActivity(Intent.createChooser(i, "Bagikan produk"))
         }
@@ -76,6 +76,24 @@ class DetailActivity : AppCompatActivity() {
         binding.txtName.text = o.getString("name")
         binding.txtDescription.text = o.getString("description")
         binding.txtStock.text = stock.toString()
+
+        // show category, or "-" if empty
+        if (o.isNull("category")) {
+            binding.txtCategory.text = "-"
+        } else {
+            binding.txtCategory.text = o.getString("category")
+        }
+
+        // show stock type and if it is for sale (1 = yes, 0 = no)
+        var stockType = "-"
+        if (!o.isNull("stockType")) {
+            stockType = o.getString("stockType")
+        }
+        var saleText = "Tidak dijual"
+        if (!o.isNull("available") && o.getInt("available") == 1) {
+            saleText = "Dijual"
+        }
+        binding.txtStockInfo.text = "$stockType - $saleText"
 
         if (stock > 0) {
             binding.txtBadge.text = "Tersedia"

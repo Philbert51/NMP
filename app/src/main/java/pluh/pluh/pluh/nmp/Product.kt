@@ -6,5 +6,8 @@ data class Product(
     var name: String? = null,
     var description: String? = null,
     var imageUrl: String? = null,
-    var stock: Int? = null
+    var stock: Int? = null,
+    var category: String? = null,
+    var stockType: String? = null,
+    var available: Int? = null
 )

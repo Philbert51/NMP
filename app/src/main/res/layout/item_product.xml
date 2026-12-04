@@ -41,6 +41,14 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/txtCategory"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Kategori"
+                android:textColor="?attr/colorTertiary"
+                android:textSize="12sp" />
+
+            <TextView
                 android:id="@+id/txtDescription"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -60,6 +68,14 @@
                 android:textColor="?attr/colorSecondary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtStockInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tipe stok - Dijual"
+                android:textColor="?attr/colorSecondary"
+                android:textSize="12sp" />
 
         </LinearLayout>
     </LinearLayout>

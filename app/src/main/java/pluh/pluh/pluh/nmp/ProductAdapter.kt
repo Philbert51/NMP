@@ -34,6 +34,11 @@ class ProductAdapter(
         holder.binding.txtName.text = product.name
         holder.binding.txtDescription.text = product.description
         holder.binding.txtStock.text = "Stock : ${product.stock}"
+        // show category, or "-" if empty
+        holder.binding.txtCategory.text = product.category ?: "-"
+        // show stock type and if it is for sale (1 = yes, 0 = no)
+        val saleText = if (product.available == 1) "Dijual" else "Tidak dijual"
+        holder.binding.txtStockInfo.text = "${product.stockType ?: "-"} - $saleText"
 
 
         holder.binding.root.setOnClickListener {
